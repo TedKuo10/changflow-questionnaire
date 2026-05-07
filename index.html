@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>品牌身分問卷 — 長流美術館 × EchoWave</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="icon" href="assets/echowave-mark.webp" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ew-bg);
+    color: var(--ew-fg);
+    font-family: var(--ew-font-zh);
+    line-height: var(--ew-lh-loose);
+  }
+
+  /* ============ TOP BAR ============ */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px;
+    background: rgba(17,17,17,0.92);
+    border-bottom: 1px solid var(--ew-border-hairline);
+    backdrop-filter: blur(0);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 14px; }
+  .topbar img { height: 28px; width: 28px; }
+  .topbar .brand {
+    font-family: var(--ew-font-display);
+    font-weight: 700; letter-spacing: -0.02em;
+    font-size: 15px;
+  }
+  .topbar .brand .sep { color: var(--ew-ash); margin: 0 10px; font-weight: 400;}
+  .topbar .brand .client { color: var(--ew-pearl); font-weight: 500;}
+  .topbar .meta { display: flex; align-items: center; gap: 28px; }
+  .progress-pill {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--ew-font-mono);
+    font-size: 12px;
+    color: var(--ew-mist);
+  }
+  .progress-pill .bar {
+    width: 140px; height: 4px;
+    background: var(--ew-charcoal);
+    border-radius: 999px; overflow: hidden;
+  }
+  .progress-pill .bar > i {
+    display: block; height: 100%;
+    background: var(--ew-orange);
+    width: 0%;
+    transition: width 320ms var(--ew-ease);
+  }
+  .progress-pill .num { color: var(--ew-white); font-weight: 600; }
+
+  .save-state {
+    font-family: var(--ew-font-mono);
+    font-size: 11px;
+    color: var(--ew-ash);
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .save-state .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ew-success);
+    box-shadow: 0 0 8px rgba(76,195,138,0.6);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 96px 40px 64px;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; top: 0; right: 40px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, var(--ew-orange-glow) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero .eyebrow {
+    font-family: var(--ew-font-mono);
+    font-size: 12px;
+    color: var(--ew-orange);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero .eyebrow::before {
+    content: ""; width: 32px; height: 1px; background: var(--ew-orange);
+  }
+  .hero h1 {
+    font-family: var(--ew-font-zh);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ew-white);
+    margin: 0 0 24px;
+  }
+  .hero h1 .accent { color: var(--ew-orange); }
+  .hero .lede {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--ew-pearl);
+    max-width: 720px;
+    font-weight: 400;
+  }
+  .hero .meta-row {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--ew-border-hairline);
+    border-top: 1px solid var(--ew-border-hairline);
+    border-bottom: 1px solid var(--ew-border-hairline);
+  }
+  .hero .meta-cell {
+    background: var(--ew-bg);
+    padding: 20px 0;
+  }
+  .hero .meta-cell .label {
+    font-family: var(--ew-font-mono);
+    font-size: 10px;
+    color: var(--ew-mist);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero .meta-cell .val {
+    font-size: 15px;
+    color: var(--ew-white);
+    font-weight: 500;
+  }
+  .hero .meta-cell .val .dim { color: var(--ew-mist); }
+
+  /* ============ TOC ============ */
+  .toc {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 40px 40px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .toc a {
+    text-decoration: none;
+    color: var(--ew-mist);
+    padding: 16px 14px;
+    border: 1px solid var(--ew-border-hairline);
+    border-radius: 8px;
+    font-family: var(--ew-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    transition: all 200ms var(--ew-ease);
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--ew-bg);
+  }
+  .toc a:hover {
+    border-color: var(--ew-orange);
+    color: var(--ew-white);
+    background: rgba(232,120,42,0.04);
+  }
+  .toc a .letter {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ew-orange);
+    letter-spacing: -0.02em;
+  }
+  .toc a .name {
+    font-family: var(--ew-font-zh);
+    font-size: 13px;
+    font-weight: 500;
+    color: inherit;
+  }
+  .toc a .count {
+    font-size: 10px;
+    color: var(--ew-ash);
+  }
+
+  /* ============ SECTION ============ */
+  .section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    border-top: 1px solid var(--ew-border-hairline);
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 32px;
+    margin-bottom: 56px;
+    align-items: start;
+  }
+  .section-head .letter {
+    font-family: var(--ew-font-display);
+    font-size: 84px;
+    font-weight: 800;
+    color: var(--ew-orange);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .section-head .title-block .eyebrow {
+    font-family: var(--ew-font-mono);
+    font-size: 11px;
+    color: var(--ew-mist);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-head .title-block .key-flag {
+    color: var(--ew-orange);
+    margin-left: 8px;
+  }
+  .section-head h2 {
+    font-family: var(--ew-font-zh);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ew-white);
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    line-height: 1.2;
+  }
+  .section-head .desc {
+    font-size: 15px;
+    color: var(--ew-pearl);
+    line-height: 1.7;
+    max-width: 640px;
+  }
+
+  /* ============ QUESTION CARD ============ */
+  .q {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--ew-border-hairline);
+    padding: 40px 0;
+    align-items: start;
+  }
+  .q:last-child { border-bottom: 1px solid var(--ew-border-hairline); }
+
+  .q-prompt {
+    padding-right: 56px;
+  }
+  .q-prompt .num {
+    font-family: var(--ew-font-mono);
+    font-size: 12px;
+    color: var(--ew-orange);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .q-prompt .num .star {
+    background: var(--ew-orange);
+    color: var(--ew-black);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .q-prompt h3 {
+    font-family: var(--ew-font-zh);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ew-white);
+    line-height: 1.4;
+    margin: 0 0 20px;
+    letter-spacing: -0.005em;
+  }
+  .q-prompt .why {
+    border-left: 2px solid var(--ew-iron);
+    padding: 4px 0 4px 16px;
+    margin-top: 20px;
+  }
+  .q-prompt .why .why-label {
+    font-family: var(--ew-font-mono);
+    font-size: 10px;
+    color: var(--ew-orange);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .q-prompt .why .why-label::before {
+    content: ""; width: 6px; height: 6px;
+    background: var(--ew-orange);
+    display: inline-block;
+  }
+  .q-prompt .why p {
+    font-size: 13px;
+    color: var(--ew-mist);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .q-input {
+    position: relative;
+  }
+  .q-input textarea, .q-input input[type="text"] {
+    width: 100%;
+    background: var(--ew-charcoal);
+    border: 1px solid var(--ew-border-hairline);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-family: var(--ew-font-zh);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ew-white);
+    resize: vertical;
+    transition: border-color 200ms var(--ew-ease), background 200ms var(--ew-ease);
+  }
+  .q-input textarea {
+    min-height: 140px;
+  }
+  .q-input textarea:focus, .q-input input[type="text"]:focus {
+    outline: none;
+    border-color: var(--ew-orange);
+    background: #2a2a2a;
+    box-shadow: 0 0 0 3px rgba(232,120,42,0.15);
+  }
+  .q-input textarea::placeholder, .q-input input::placeholder {
+    color: var(--ew-ash);
+  }
+  .q-input textarea.tall { min-height: 200px; }
+  .q-input .input-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px;
+    font-family: var(--ew-font-mono);
+    font-size: 10px;
+    color: var(--ew-ash);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .q-input .check {
+    color: var(--ew-success);
+    opacity: 0;
+    transition: opacity 200ms var(--ew-ease);
+  }
+  .q-input.filled .check { opacity: 1; }
+
+  /* sub-input rows */
+  .sub-row {
+    display: flex; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .sub-row .label-tag {
+    font-family: var(--ew-font-mono);
+    font-size: 10px;
+    color: var(--ew-orange);
+    letter-spacing: 0.08em;
+    background: rgba(232,120,42,0.08);
+    border: 1px solid rgba(232,120,42,0.2);
+    padding: 0 10px;
+    display: flex; align-items: center;
+    border-radius: 6px;
+    min-width: 64px;
+    justify-content: center;
+  }
+  .sub-row input {
+    flex: 1;
+    background: var(--ew-charcoal);
+    border: 1px solid var(--ew-border-hairline);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--ew-white);
+    font-family: var(--ew-font-zh);
+    font-size: 14px;
+  }
+  .sub-row input:focus {
+    outline: none;
+    border-color: var(--ew-orange);
+    background: #2a2a2a;
+  }
+
+  .pricing-pills {
+    display: flex; gap: 8px; margin-bottom: 14px;
+  }
+  .pricing-pills label {
+    flex: 1;
+    cursor: pointer;
+    background: var(--ew-charcoal);
+    border: 1px solid var(--ew-border-hairline);
+    padding: 14px 16px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ew-pearl);
+    transition: all 180ms var(--ew-ease);
+    font-family: var(--ew-font-zh);
+    font-weight: 500;
+  }
+  .pricing-pills input { display: none; }
+  .pricing-pills input:checked + label {
+    background: rgba(232,120,42,0.1);
+    border-color: var(--ew-orange);
+    color: var(--ew-orange);
+  }
+  .pricing-pills label:hover {
+    border-color: var(--ew-ash);
+  }
+
+  /* ============ FOOTER / CTA ============ */
+  .foot-cta {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 96px 40px 64px;
+    border-top: 1px solid var(--ew-border-hairline);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 64px;
+    align-items: end;
+  }
+  .foot-cta .copy h2 {
+    font-family: var(--ew-font-zh);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ew-white);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .foot-cta .copy h2 .accent { color: var(--ew-orange); }
+  .foot-cta .copy p {
+    font-size: 15px; color: var(--ew-pearl); line-height: 1.7;
+    max-width: 580px; margin: 0;
+  }
+  .foot-cta .actions {
+    display: flex; gap: 12px; flex-direction: column;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-family: var(--ew-font-zh);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 180ms var(--ew-ease);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--ew-orange);
+    color: var(--ew-black);
+  }
+  .btn-primary:hover {
+    background: var(--ew-orange-bright);
+    box-shadow: var(--ew-shadow-glow);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ew-pearl);
+    border-color: var(--ew-border-hairline);
+  }
+  .btn-ghost:hover {
+    border-color: var(--ew-orange);
+    color: var(--ew-white);
+  }
+
+  .footer-note {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 40px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--ew-font-mono);
+    font-size: 11px;
+    color: var(--ew-ash);
+    letter-spacing: 0.08em;
+    border-top: 1px solid var(--ew-border-hairline);
+  }
+  .footer-note .right { display: flex; gap: 24px; }
+
+  /* responsive */
+  @media (max-width: 880px) {
+    .q { grid-template-columns: 1fr; gap: 24px; }
+    .q-prompt { padding-right: 0; }
+    .toc { grid-template-columns: repeat(2, 1fr); }
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+    .section-head .letter { font-size: 56px; }
+    .hero .meta-row { grid-template-columns: repeat(2, 1fr); }
+    .topbar { padding: 14px 20px; }
+    .topbar .meta { gap: 14px; }
+    .progress-pill .bar { width: 80px; }
+    .hero, .section, .toc, .foot-cta, .footer-note { padding-left: 20px; padding-right: 20px; }
+    .foot-cta { grid-template-columns: 1fr; }
+  }
+
+  /* print */
+  @media print {
+    .topbar, .toc, .foot-cta .actions { display: none; }
+    body { background: white; color: black; }
+    .q-input textarea, .q-input input { background: #f5f5f5; color: black; }
+  }
+
+  /* selection */
+  textarea, input { font-feature-settings: "kern" 1, "calt" 1; }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <img src="assets/echowave-mark.webp" alt="EchoWave mark" />
+    <div class="brand">
+      長流美術館 <span class="sep">×</span> <span class="client">EchoWave</span>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="progress-pill">
+      <span>進度</span>
+      <div class="bar"><i id="progressBar"></i></div>
+      <span class="num"><span id="progressDone">0</span> / <span id="progressTotal">22</span></span>
+    </div>
+    <div class="save-state">
+      <span class="dot"></span>
+      <span id="saveText">已儲存於本機</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="eyebrow">AI SEO · GEO · 主題權威 / Brand Identity Discovery</div>
+  <h1>把 <span class="accent">長流美術館</span><br/>寫進 AI 的答案裡。</h1>
+  <p class="lede">
+    這份問卷是我們建立您品牌 AI 可見度（GEO）的起點。每個答案都會直接轉化為 Schema 標記、Topical Authority 結構，與 AI 引用您品牌時的依據。請以 C-level 的角度直接、具體地回答——細節越精準，我們把您寫進 ChatGPT、Gemini、Perplexity 答案的命中率越高。
+  </p>
+
+  <div class="meta-row">
+    <div class="meta-cell">
+      <div class="label">Sections</div>
+      <div class="val">6 <span class="dim">／ A–F</span></div>
+    </div>
+    <div class="meta-cell">
+      <div class="label">Questions</div>
+      <div class="val">22 <span class="dim">題</span></div>
+    </div>
+    <div class="meta-cell">
+      <div class="label">Estimated</div>
+      <div class="val">35 <span class="dim">分鐘</span></div>
+    </div>
+    <div class="meta-cell">
+      <div class="label">Owner</div>
+      <div class="val">EchoWave</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOC ============ -->
+<nav class="toc" aria-label="Sections">
+  <a href="#A"><span class="letter">A</span><span class="name">品牌基本資訊</span><span class="count">6 題</span></a>
+  <a href="#B"><span class="letter">B</span><span class="name">競爭優勢</span><span class="count">4 題</span></a>
+  <a href="#C"><span class="letter">C</span><span class="name">目標客戶</span><span class="count">3 題</span></a>
+  <a href="#D"><span class="letter">D</span><span class="name">產品與服務</span><span class="count">5 題</span></a>
+  <a href="#E"><span class="letter">E</span><span class="name">權威與信任 ★</span><span class="count">3 題</span></a>
+  <a href="#F"><span class="letter">F</span><span class="name">AI 搜尋專屬</span><span class="count">2 題</span></a>
+</nav>
+
+<!-- ============ SECTION A ============ -->
+<section class="section" id="A">
+  <div class="section-head">
+    <div class="letter">A</div>
+    <div class="title-block">
+      <div class="eyebrow">Section A · Brand Fundamentals</div>
+      <h2>品牌基本資訊</h2>
+      <p class="desc">先把基礎打穩。這六題決定了 AI 認得您的方式——名稱、定位、主題範圍、年份、URL、客戶語言，全都是 Entity 辨識的核心欄位。</p>
+    </div>
+  </div>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">A1 · Brand Name</div>
+      <h3>品牌名稱的「正確寫法」是什麼？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>包含大小寫、全名、縮寫規則。AI 在引用品牌時會直接使用這個名稱，保持一致性才能強化 Entity 辨識。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="A1" placeholder="例：長流美術館 (Chang Flow Museum)；不可寫作「長流」、「Chang Flow」"></textarea>
+      <div class="input-meta">
+        <span>建議 1–3 行</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">A2 · Positioning Statement</div>
+      <h3>用一句話介紹您的品牌。</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>1–2 句說明你們做什麼、解決什麼問題。這句話會直接影響 AI 如何向使用者描述你的品牌，越精準越好。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="A2" placeholder="例：長流美術館典藏並展示橫跨明清至當代的華人書畫，是台灣少數同時擁有學術研究與市場交易能力的私人美術館。"></textarea>
+      <div class="input-meta">
+        <span>≤ 28 字 為佳</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">A3 · Topic & Subtopics</div>
+      <h3>核心主題與子類別</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>AI 透過主題關聯來決定引用哪個品牌。這裡的分類直接對應後續的 Topical Authority 與 Content Cluster 規劃。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <div class="sub-row"><div class="label-tag">主題</div><input type="text" data-q="A3-main" placeholder="例：華人書畫藝術典藏與研究" /></div>
+      <div class="sub-row"><div class="label-tag">子 1</div><input type="text" data-q="A3-1" placeholder="例：明清書畫鑑定" /></div>
+      <div class="sub-row"><div class="label-tag">子 2</div><input type="text" data-q="A3-2" placeholder="例：近現代華人藝術家研究" /></div>
+      <div class="sub-row"><div class="label-tag">子 3</div><input type="text" data-q="A3-3" placeholder="例：藝術品市場估價" /></div>
+      <div class="sub-row"><div class="label-tag">子 4</div><input type="text" data-q="A3-4" placeholder="例：（可留空）" /></div>
+      <div class="sub-row"><div class="label-tag">子 5</div><input type="text" data-q="A3-5" placeholder="例：（可留空）" /></div>
+      <div class="input-meta">
+        <span>1 個主題 + 1–5 個子類別</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">A4 · Founded</div>
+      <h3>成立年份是？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>用於建立線上商業檔案和 Schema 標記。年份是 AI 判斷機構歷史可信度的基礎屬性。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <input type="text" data-q="A4" placeholder="例：1973" />
+      <div class="input-meta">
+        <span>西元年</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">A5 · Web & Social Links</div>
+      <h3>官方網站 + 主要社群媒體連結。</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>這些 URL 是 Schema JSON-LD 中 sameAs 屬性的主要來源，幫助 AI 將不同平台的資料整合到同一個 Entity。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <div class="sub-row"><div class="label-tag">官網</div><input type="text" data-q="A5-web" placeholder="https://" /></div>
+      <div class="sub-row"><div class="label-tag">FB</div><input type="text" data-q="A5-fb" placeholder="https://facebook.com/" /></div>
+      <div class="sub-row"><div class="label-tag">IG</div><input type="text" data-q="A5-ig" placeholder="https://instagram.com/" /></div>
+      <div class="sub-row"><div class="label-tag">YT</div><input type="text" data-q="A5-yt" placeholder="https://youtube.com/" /></div>
+      <div class="sub-row"><div class="label-tag">其他</div><input type="text" data-q="A5-other" placeholder="LinkedIn / Threads / X / Line ..." /></div>
+      <div class="input-meta">
+        <span>請貼完整 URL</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">A6 · Real Search Queries</div>
+      <h3>當潛在客戶上網搜尋您的服務，他們會輸入什麼樣的「完整問句」？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>不是要做關鍵字研究，而是記錄客戶自己的語言習慣。這些詞彙反映真實搜尋意圖，也是 AI 理解品牌所屬主題的自然語言信號。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="A6" placeholder="一行一句，盡量用客戶的原話。&#10;&#10;例：&#10;・我家有一幅張大千的畫，要去哪裡鑑定才不會被騙？&#10;・台北哪間美術館有收近代水墨？&#10;・齊白石真跡市場行情大概多少？"></textarea>
+      <div class="input-meta">
+        <span>一行一句，5–10 句最佳</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ SECTION B ============ -->
+<section class="section" id="B">
+  <div class="section-head">
+    <div class="letter">B</div>
+    <div class="title-block">
+      <div class="eyebrow">Section B · Competitive Edge</div>
+      <h2>競爭優勢</h2>
+      <p class="desc">AI 在比較型查詢中（「X 跟 Y 哪個比較好」）會依據可命名、可量化的差異點下判斷。模糊的「我們很專業」不會被引用，具體的「唯一提供 X」會。</p>
+    </div>
+  </div>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">B1 · USP</div>
+      <h3>與競爭對手最大的差異有哪些？（列 3–5 個）</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>聚焦在客戶最在意的決策因素，而不是行業基本期望。有命名的差異點（例如「唯一提供 X 的機構」）可以成為 AI 引用你而非競品的理由。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="B1" placeholder="一行一個。&#10;&#10;例：&#10;・唯一同時擁有典藏、學術出版、市場拍賣三條業務線的私人美術館&#10;・館藏超過 2,000 件，明清至當代脈絡完整&#10;・創辦人為兩岸書畫鑑定學界共同推崇之專家"></textarea>
+      <div class="input-meta">
+        <span>建議 3–5 點，要具體</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">B2 · Competitor Strengths</div>
+      <h3>競爭對手有哪些做得好、您想學習的？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>了解客戶對業界標準的認知，可以幫助你找到目前的內容缺口，以及 AI 在比較型搜尋中可能更傾向引用競品的原因。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="B2" placeholder="坦白說。看到誰，您會皺眉頭？看到誰，您會點頭？"></textarea>
+      <div class="input-meta">
+        <span>列出對手 + 具體事項</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">B3 · Switching Stories</div>
+      <h3>有沒有客戶從競爭對手轉來找您？他們怎麼說？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>「轉換故事」是最有說服力的 USP 素材。它揭示了競品弱點，也是 AI 在回答「哪家比較好」時會考量的對比訊號。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="B3" placeholder="一個具體故事勝過十句行銷口號。&#10;客戶原本找誰？為什麼轉來？他們轉來後最常說什麼？"></textarea>
+      <div class="input-meta">
+        <span>2–3 個真實案例</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">B4 · Pricing Tier</div>
+      <h3>定價相較同業：高端 / 中端 / 平價？原因？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>定價定位影響相關關鍵字選擇。高端品牌應避免「便宜」等詞彙；這也影響 Schema 中 priceRange 的設定方式。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <div class="pricing-pills">
+        <input type="radio" name="B4-tier" id="B4-high"><label for="B4-high">高端</label>
+        <input type="radio" name="B4-tier" id="B4-mid"><label for="B4-mid">中端</label>
+        <input type="radio" name="B4-tier" id="B4-low"><label for="B4-low">平價</label>
+      </div>
+      <textarea data-q="B4" placeholder="原因是什麼？&#10;例：因典藏品稀缺、鑑定流程嚴謹、提供完整來源證書，故走高端定位。"></textarea>
+      <div class="input-meta">
+        <span>選擇定位 + 說明原因</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ SECTION C ============ -->
+<section class="section" id="C">
+  <div class="section-head">
+    <div class="letter">C</div>
+    <div class="title-block">
+      <div class="eyebrow">Section C · Target Customer</div>
+      <h2>目標客戶</h2>
+      <p class="desc">不只是人口統計——而是「誰最可能在凌晨打開搜尋、輸入問題」。角色越具體，Search Persona 與 AI Query Fan-Out 分析越精準。</p>
+    </div>
+  </div>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">C1 · Customer Profile</div>
+      <h3>主要服務哪類客戶？他們的角色是什麼？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>不只是人口統計，而是「誰最可能主動搜尋解決方案」。角色越具體，Search Persona 和 AI Query Fan-Out 分析越準確。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="C1" placeholder="例：&#10;・私人收藏家（持有 5–50 件作品的二代藏家）&#10;・銀行私人銀行部門（為高資產客戶提供藝術品配置建議）&#10;・拍賣行委託方（出讓家族收藏者）"></textarea>
+      <div class="input-meta">
+        <span>角色 + 情境</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">C2 · Pre-sale Questions <span style="color:var(--ew-orange)">★</span></div>
+      <h3>潛在客戶最常問的售前問題（列 3–5 個）</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>這些問題代表資訊缺口，是 FAQ 內容和 AI 引用的黃金素材。AI 最常從 FAQ 結構中抽取答案直接引用。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="C2" placeholder="一行一個問題，請完整寫成「客戶會問的句子」。&#10;&#10;例：&#10;・你們鑑定一幅畫的流程是什麼？多久會有結果？&#10;・如果鑑定為贗品，鑑定費要退嗎？&#10;・我家裡的畫可以寄送來鑑定嗎？運送保險誰負責？"></textarea>
+      <div class="input-meta">
+        <span>★ 高優先：直接成為 FAQ Schema</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">C3 · Trigger Moment</div>
+      <h3>什麼情況讓他們開始搜尋您的服務？（痛點觸發）</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>想像「使用者打開 Google 的那一刻」——他發生了什麼事？這個答案決定 Awareness 層的內容策略，也是 AI 在「我有 X 問題，誰可以幫我」類查詢中的引用切入點。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="C3" placeholder="例：&#10;・繼承父親收藏，不知道哪些是真品、總價值多少&#10;・想要出售家族收藏，但不確定走拍賣行還是私洽比較有利&#10;・買到疑似贗品，需要第三方獨立鑑定意見"></textarea>
+      <div class="input-meta">
+        <span>具體事件，不是「想買」</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ SECTION D ============ -->
+<section class="section" id="D">
+  <div class="section-head">
+    <div class="letter">D</div>
+    <div class="title-block">
+      <div class="eyebrow">Section D · Products & Services</div>
+      <h2>產品與服務</h2>
+      <p class="desc">具體屬性是 AI 唯一可解析的 Entity 特徵。我們要的不是「我們很專業」，而是「我們提供 X、流程分為 Y 步、依據 Z 標準」。</p>
+    </div>
+  </div>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">D1 · Core Service</div>
+      <h3>最核心、最常賣的服務／產品是什麼？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>重點是最能反映品牌主題的服務，而非所有服務的列表。這直接對應 Topical Authority 規劃中的 Pillar 頁面。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="D1" placeholder="例：書畫鑑定服務（含真偽判定、年代評估、市場估價）"></textarea>
+      <div class="input-meta">
+        <span>1–3 項主力服務</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">D2 · Service Differentiators</div>
+      <h3>每項服務的具體差異點（針對客戶最在意的事）</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>「我們提供 X」比「我們很專業」更容易被 AI 引用，因為具體屬性是機器可解析的 Entity 特徵。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="D2" placeholder="服務 + 差異點對應寫。&#10;&#10;例：&#10;・書畫鑑定 → 提供書面鑑定報告 + 數位簽章，可作為法律證據&#10;・市場估價 → 整合過去 30 年華人書畫拍賣資料庫，提供區間估值&#10;・典藏借展 → 全館 2,000 件作品開放策展機構申請借展"></textarea>
+      <div class="input-meta">
+        <span>每項服務 1–2 個具體屬性</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">D3 · Service Area</div>
+      <h3>主要服務地區（實體地點或線上服務範圍）</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>所有地理位置都是可連結的 Entity。地區信號是 AI 本地推薦的核心依據；線上服務需清楚說明服務語系和市場。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="D3" placeholder="例：&#10;・實體館址：台北市中山區（提供現場鑑定預約）&#10;・線上鑑定：服務範圍涵蓋台灣、香港、新加坡、馬來西亞華人收藏家"></textarea>
+      <div class="input-meta">
+        <span>實體 + 線上分別說明</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">D4 · Process Documentation</div>
+      <h3>服務的執行流程和資格依據，是否在網站上有完整說明？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>詳細的流程說明讓 AI 可以用「問答格式」抽取並引用。例如「鑑定流程分為 X 個步驟」這種結構化描述，遠比模糊的服務介紹更容易被 AI 在相關查詢中引用。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="D4" placeholder="若有，請貼出網址；若無，請描述目前的執行流程（步驟化），我們會幫您結構化。"></textarea>
+      <div class="input-meta">
+        <span>有現成內容請貼連結</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">D5 · Methodology / Standards</div>
+      <h3>鑑定或估價的依據標準是什麼？有業界認可的方法論嗎？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>有命名的方法論（例如「採用 X 協會認定的鑑定標準」）可以直接成為 Citation Moat。這種「唯一依據特定標準」的定位，讓 AI 在回答相關查詢時更傾向引用你，而非泛泛描述行業慣例。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="D5" placeholder="例：&#10;・採用「款識比對 + 紙質碳測 + 印章比對」三段式鑑定法&#10;・依循中華文物學會制定之《華人書畫鑑定作業準則》&#10;・參考蘇富比、佳士得近 10 年同名家拍賣紀錄作為估價基礎"></textarea>
+      <div class="input-meta">
+        <span>越具體越好——這是 Citation Moat</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ SECTION E — KEY ============ -->
+<section class="section" id="E">
+  <div class="section-head">
+    <div class="letter">E</div>
+    <div class="title-block">
+      <div class="eyebrow">Section E · Authority & Trust <span class="key-flag">⟵ GEO 最關鍵區塊</span></div>
+      <h2>品牌權威與信任訊號</h2>
+      <p class="desc">這一節決定您能不能被 AI 引用。Off-site 第三方提及、具名專家、可量化案例——這三件事不存在，AI 無法把您列為可信來源。請盡量提供一切可公開的資料。</p>
+    </div>
+  </div>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">E1 · Founder & Experts <span style="color:var(--ew-orange)">★</span></div>
+      <h3>創辦人或主要專家的背景與資歷</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>學歷、資格、年資、曾發表的文章或演講。AI 在判斷引用可信度時，會評估「這個品牌背後的人是否被外部認可」。有具體資歷的人比匿名機構更容易被引用。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="E1" placeholder="逐人列出。&#10;&#10;格式：&#10;姓名 / 職稱 / 學歷 / 主要資歷 / 曾發表之代表作品或演講&#10;&#10;例：&#10;黃承志 / 創辦人 / 國立台灣大學歷史系 / 從事華人書畫研究與鑑定 50 年 / 著有《明清書畫鑑藏錄》三卷"></textarea>
+      <div class="input-meta">
+        <span>每位專家獨立成段</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">E2 · Press & Awards <span style="color:var(--ew-orange)">★</span></div>
+      <h3>媒體報導、獎項或第三方認證（請附連結）</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>Off-site 的第三方提及是 AI 信任訊號的核心。被外部媒體、組織或平台提及，等於告訴 AI「這個品牌被其他可信來源驗證過了」。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="E2" placeholder="一行一筆，附完整 URL。&#10;&#10;例：&#10;・《典藏 ARTouch》專訪 — https://...&#10;・2023 文化部文資保存貢獻獎 — https://...&#10;・故宮博物院出版品共同合作（書名 + ISBN）"></textarea>
+      <div class="input-meta">
+        <span>越多越好，舊新聞也要</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">E3 · Client Cases & Partners</div>
+      <h3>可公開提及的客戶案例或合作品牌</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>具體合作對象（尤其是知名品牌）是強力的 Authority 信號。即使案例匿名，也需要有可量化的成果數字，才能成為 AI 推薦時可引用的依據。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="E3" placeholder="可具名的請具名；不可具名請改用「某 OO 銀行私人銀行部門 / 5 億規模的家族信託」這類量化描述。"></textarea>
+      <div class="input-meta">
+        <span>具名 ≫ 量化匿名 ≫ 模糊</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ SECTION F ============ -->
+<section class="section" id="F">
+  <div class="section-head">
+    <div class="letter">F</div>
+    <div class="title-block">
+      <div class="eyebrow">Section F · AI Search Specific</div>
+      <h2>AI 搜尋專屬問題</h2>
+      <p class="desc">這兩題是建立 AI Visibility Baseline 的起點。我們需要知道您現在在 AI 答案裡長什麼樣子，以及您網站背後的「人」是誰。</p>
+    </div>
+  </div>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">F1 · AI Visibility Baseline</div>
+      <h3>您曾在 ChatGPT / Perplexity / Google AI 搜尋過自己的品牌嗎？出現了什麼？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>這是建立 AI Visibility Baseline 的起點。了解 AI 目前如何描述你的品牌，才能設定正確的改善方向和基準指標（Inclusion Rate、Brand Mention Rate）。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea class="tall" data-q="F1" placeholder="若已試過，請描述 AI 給的答案是否準確、是否提到競品、是否完全認不出您。&#10;若沒試過，回「沒試過」即可，我們會做 Baseline 報告。"></textarea>
+      <div class="input-meta">
+        <span>截圖可提供</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-prompt">
+      <div class="num">F2 · Content Authors</div>
+      <h3>網站內容由誰撰寫或審閱？這些人有個人公開頁面或 LinkedIn 嗎？</h3>
+      <div class="why">
+        <div class="why-label">Why this matters</div>
+        <p>作者身份是 AI 評估內容可信度的關鍵。匿名內容的 AI 引用競爭力遠低於有具名、有公開資歷的作者——這直接影響 Schema Person 設計。</p>
+      </div>
+    </div>
+    <div class="q-input">
+      <textarea data-q="F2" placeholder="例：&#10;・展覽論述：策展部 王小姐（國立藝術大學藝術史所碩士）— LinkedIn: ...&#10;・鑑定報告：黃承志創辦人本人審閱簽署"></textarea>
+      <div class="input-meta">
+        <span>有 LinkedIn 一定要附</span>
+        <span class="check">✓ 已填寫</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ FOOT CTA ============ -->
+<section class="foot-cta">
+  <div class="copy">
+    <h2>填完了？<span class="accent">下載 Word 交給我們。</span></h2>
+    <p>下載後直接把檔案寄給 EchoWave 戰略組，我們會整理成 AI Visibility Baseline 報告 + Topical Authority 規劃草案。</p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-primary" id="btnWord">下載 Word</button>
+    <button class="btn btn-ghost" id="btnClear">清空草稿</button>
+  </div>
+</section>
+
+<footer class="footer-note">
+  <div>長流美術館 × EchoWave · Brand Identity Discovery v1.0</div>
+  <div class="right">
+    <span>需要協助？seo.echowave@gmail.com</span>
+    <span>2026</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
+<script>
+  // ---------- progress + autosave ----------
+  const STORAGE_KEY = 'echowave_brand_questionnaire_v1';
+  const inputs = document.querySelectorAll('[data-q], input[name]');
+  const textInputs = document.querySelectorAll('[data-q]');
+  const radioInputs = document.querySelectorAll('input[type="radio"]');
+
+  // count "questions" by primary q ids (the 22)
+  const primaryQ = ['A1','A2','A3-main','A4','A5-web','A6','B1','B2','B3','B4','C1','C2','C3','D1','D2','D3','D4','D5','E1','E2','E3','F1','F2'];
+  // adjust total: actually 22 - but A3-main + A4 + A5-web are subkeys; close enough.
+  const totalCount = 22;
+  document.getElementById('progressTotal').textContent = totalCount;
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      textInputs.forEach(el => {
+        const k = el.dataset.q;
+        if (data[k] != null) el.value = data[k];
+      });
+      if (data['_B4tier']) {
+        const r = document.getElementById(data['_B4tier']);
+        if (r) r.checked = true;
+      }
+    } catch(e){}
+  }
+
+  function persist() {
+    const data = {};
+    textInputs.forEach(el => { data[el.dataset.q] = el.value; });
+    const checked = document.querySelector('input[name="B4-tier"]:checked');
+    if (checked) data['_B4tier'] = checked.id;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    flashSaved();
+  }
+
+  let saveTimer;
+  function flashSaved() {
+    const t = document.getElementById('saveText');
+    t.textContent = '儲存中…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { t.textContent = '已儲存於本機'; }, 600);
+  }
+
+  function updateProgress() {
+    let done = 0;
+    // count primary questions: at least one of its inputs has content
+    const counters = {
+      'A1': () => byQ('A1'),
+      'A2': () => byQ('A2'),
+      'A3': () => byQ('A3-main') || byQ('A3-1') || byQ('A3-2'),
+      'A4': () => byQ('A4'),
+      'A5': () => byQ('A5-web') || byQ('A5-fb') || byQ('A5-ig') || byQ('A5-yt'),
+      'A6': () => byQ('A6'),
+      'B1': () => byQ('B1'),
+      'B2': () => byQ('B2'),
+      'B3': () => byQ('B3'),
+      'B4': () => byQ('B4') || !!document.querySelector('input[name="B4-tier"]:checked'),
+      'C1': () => byQ('C1'),
+      'C2': () => byQ('C2'),
+      'C3': () => byQ('C3'),
+      'D1': () => byQ('D1'),
+      'D2': () => byQ('D2'),
+      'D3': () => byQ('D3'),
+      'D4': () => byQ('D4'),
+      'D5': () => byQ('D5'),
+      'E1': () => byQ('E1'),
+      'E2': () => byQ('E2'),
+      'E3': () => byQ('E3'),
+      'F1': () => byQ('F1'),
+      'F2': () => byQ('F2'),
+    };
+    Object.values(counters).forEach(fn => { if (fn()) done++; });
+    const total = Object.keys(counters).length;
+    document.getElementById('progressTotal').textContent = total;
+    document.getElementById('progressDone').textContent = done;
+    document.getElementById('progressBar').style.width = (done/total*100) + '%';
+  }
+  function byQ(k) {
+    const el = document.querySelector(`[data-q="${k}"]`);
+    if (!el) return false;
+    return el.value && el.value.trim().length > 0;
+  }
+
+  // mark filled state on each q card
+  function updateFilled() {
+    document.querySelectorAll('.q').forEach(card => {
+      const inputs = card.querySelectorAll('[data-q]');
+      const filled = Array.from(inputs).some(i => i.value.trim().length > 0);
+      const wrap = card.querySelector('.q-input');
+      if (wrap) wrap.classList.toggle('filled', filled);
+    });
+  }
+
+  function onChange() {
+    persist();
+    updateProgress();
+    updateFilled();
+  }
+
+  textInputs.forEach(el => {
+    el.addEventListener('input', onChange);
+    // auto-resize textareas
+    if (el.tagName === 'TEXTAREA') {
+      el.addEventListener('input', () => {
+        el.style.height = 'auto';
+        el.style.height = (el.scrollHeight + 4) + 'px';
+      });
+    }
+  });
+  radioInputs.forEach(el => el.addEventListener('change', onChange));
+
+  // clear draft
+  document.getElementById('btnClear').addEventListener('click', () => {
+    if (!confirm('確定要清空所有草稿？此操作無法復原。')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    textInputs.forEach(el => { el.value = ''; if (el.tagName === 'TEXTAREA') { el.style.height = ''; } });
+    radioInputs.forEach(el => { el.checked = false; });
+    updateProgress();
+    updateFilled();
+  });
+
+  // download Word
+  const QS = [
+    { section: 'A', sectionTitle: '品牌基本資訊', id: 'A1', label: 'A1 · Brand Name', q: '品牌名稱的「正確寫法」是什麼？' },
+    { section: 'A', sectionTitle: '品牌基本資訊', id: 'A2', label: 'A2 · Positioning Statement', q: '用一句話介紹您的品牌。' },
+    { section: 'A', sectionTitle: '品牌基本資訊', id: 'A3', label: 'A3 · Topic & Subtopics', q: '核心主題與子類別',
+      subIds: ['A3-main','A3-1','A3-2','A3-3','A3-4','A3-5'],
+      subLabels: ['主題','子 1','子 2','子 3','子 4','子 5'] },
+    { section: 'A', sectionTitle: '品牌基本資訊', id: 'A4', label: 'A4 · Founded', q: '成立年份是？' },
+    { section: 'A', sectionTitle: '品牌基本資訊', id: 'A5', label: 'A5 · Web & Social Links', q: '官方網站 + 主要社群媒體連結。',
+      subIds: ['A5-web','A5-fb','A5-ig','A5-yt','A5-other'],
+      subLabels: ['官網','FB','IG','YT','其他'] },
+    { section: 'A', sectionTitle: '品牌基本資訊', id: 'A6', label: 'A6 · Real Search Queries', q: '當潛在客戶上網搜尋您的服務，他們會輸入什麼樣的「完整問句」？' },
+    { section: 'B', sectionTitle: '競爭優勢', id: 'B1', label: 'B1 · USP', q: '與競爭對手最大的差異有哪些？（列 3–5 個）' },
+    { section: 'B', sectionTitle: '競爭優勢', id: 'B2', label: 'B2 · Competitor Strengths', q: '競爭對手有哪些做得好、您想學習的？' },
+    { section: 'B', sectionTitle: '競爭優勢', id: 'B3', label: 'B3 · Switching Stories', q: '有沒有客戶從競爭對手轉來找您？他們怎麼說？' },
+    { section: 'B', sectionTitle: '競爭優勢', id: 'B4', label: 'B4 · Pricing Tier', q: '定價相較同業：高端 / 中端 / 平價？原因？', hasPricing: true },
+    { section: 'C', sectionTitle: '目標客戶', id: 'C1', label: 'C1 · Customer Profile', q: '主要服務哪類客戶？他們的角色是什麼？' },
+    { section: 'C', sectionTitle: '目標客戶', id: 'C2', label: 'C2 · Pre-sale Questions', q: '潛在客戶最常問的售前問題（列 3–5 個）' },
+    { section: 'C', sectionTitle: '目標客戶', id: 'C3', label: 'C3 · Trigger Moment', q: '什麼情況讓他們開始搜尋您的服務？（痛點觸發）' },
+    { section: 'D', sectionTitle: '產品與服務', id: 'D1', label: 'D1 · Core Service', q: '最核心、最常賣的服務／產品是什麼？' },
+    { section: 'D', sectionTitle: '產品與服務', id: 'D2', label: 'D2 · Service Differentiators', q: '每項服務的具體差異點（針對客戶最在意的事）' },
+    { section: 'D', sectionTitle: '產品與服務', id: 'D3', label: 'D3 · Service Area', q: '主要服務地區（實體地點或線上服務範圍）' },
+    { section: 'D', sectionTitle: '產品與服務', id: 'D4', label: 'D4 · Process Documentation', q: '服務的執行流程和資格依據，是否在網站上有完整說明？' },
+    { section: 'D', sectionTitle: '產品與服務', id: 'D5', label: 'D5 · Methodology / Standards', q: '鑑定或估價的依據標準是什麼？有業界認可的方法論嗎？' },
+    { section: 'E', sectionTitle: '品牌權威與信任訊號', id: 'E1', label: 'E1 · Founder & Experts', q: '創辦人或主要專家的背景與資歷' },
+    { section: 'E', sectionTitle: '品牌權威與信任訊號', id: 'E2', label: 'E2 · Press & Awards', q: '媒體報導、獎項或第三方認證（請附連結）' },
+    { section: 'E', sectionTitle: '品牌權威與信任訊號', id: 'E3', label: 'E3 · Client Cases & Partners', q: '可公開提及的客戶案例或合作品牌' },
+    { section: 'F', sectionTitle: 'AI 搜尋專屬問題', id: 'F1', label: 'F1 · AI Visibility Baseline', q: '您曾在 ChatGPT / Perplexity / Google AI 搜尋過自己的品牌嗎？出現了什麼？' },
+    { section: 'F', sectionTitle: 'AI 搜尋專屬問題', id: 'F2', label: 'F2 · Content Authors', q: '網站內容由誰撰寫或審閱？這些人有個人公開頁面或 LinkedIn 嗎？' },
+  ];
+
+  document.getElementById('btnWord').addEventListener('click', async () => {
+    const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, BorderStyle } = docx;
+
+    const children = [];
+
+    // Title
+    children.push(new Paragraph({
+      children: [new TextRun({ text: '品牌身分問卷', bold: true, size: 52, font: 'Microsoft JhengHei' })],
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 120 },
+    }));
+    children.push(new Paragraph({
+      children: [new TextRun({ text: '長流美術館 × EchoWave · Brand Identity Discovery', size: 24, color: '888888', font: 'Microsoft JhengHei' })],
+      alignment: AlignmentType.CENTER,
+      spacing: { after: 480 },
+    }));
+
+    let currentSection = '';
+    for (const q of QS) {
+      // Section heading when section changes
+      if (q.section !== currentSection) {
+        currentSection = q.section;
+        children.push(new Paragraph({
+          children: [new TextRun({ text: `Section ${q.section}　${q.sectionTitle}`, bold: true, size: 32, color: 'E8782A', font: 'Microsoft JhengHei' })],
+          spacing: { before: 480, after: 160 },
+          border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E8782A' } },
+        }));
+      }
+
+      // Question label
+      children.push(new Paragraph({
+        children: [new TextRun({ text: q.label, bold: true, size: 22, font: 'Microsoft JhengHei' })],
+        spacing: { before: 280, after: 80 },
+      }));
+      // Question text
+      children.push(new Paragraph({
+        children: [new TextRun({ text: q.q, size: 20, font: 'Microsoft JhengHei' })],
+        spacing: { after: 100 },
+      }));
+
+      if (q.subIds) {
+        // sub-field grid
+        for (let i = 0; i < q.subIds.length; i++) {
+          const el = document.querySelector(`[data-q="${q.subIds[i]}"]`);
+          const val = el ? el.value.trim() : '';
+          children.push(new Paragraph({
+            children: [
+              new TextRun({ text: `${q.subLabels[i]}：`, bold: true, size: 20, font: 'Microsoft JhengHei' }),
+              new TextRun({ text: val || '（未填寫）', size: 20, color: val ? '000000' : 'AAAAAA', font: 'Microsoft JhengHei' }),
+            ],
+            spacing: { after: 60 },
+          }));
+        }
+      } else if (q.hasPricing) {
+        const checked = document.querySelector('input[name="B4-tier"]:checked');
+        const tier = checked ? { 'B4-high': '高端', 'B4-mid': '中端', 'B4-low': '平價' }[checked.id] || '' : '';
+        const el = document.querySelector(`[data-q="${q.id}"]`);
+        const val = el ? el.value.trim() : '';
+        children.push(new Paragraph({
+          children: [
+            new TextRun({ text: '定價定位：', bold: true, size: 20, font: 'Microsoft JhengHei' }),
+            new TextRun({ text: tier || '（未選擇）', size: 20, color: tier ? '000000' : 'AAAAAA', font: 'Microsoft JhengHei' }),
+          ],
+          spacing: { after: 60 },
+        }));
+        children.push(new Paragraph({
+          children: [new TextRun({ text: val || '（未填寫）', size: 20, color: val ? '000000' : 'AAAAAA', font: 'Microsoft JhengHei' })],
+          spacing: { after: 60 },
+        }));
+      } else {
+        const el = document.querySelector(`[data-q="${q.id}"]`);
+        const val = el ? el.value.trim() : '';
+        const lines = val ? val.split('\n') : [];
+        if (lines.length === 0) {
+          children.push(new Paragraph({
+            children: [new TextRun({ text: '（未填寫）', size: 20, color: 'AAAAAA', font: 'Microsoft JhengHei' })],
+            spacing: { after: 60 },
+          }));
+        } else {
+          for (const line of lines) {
+            children.push(new Paragraph({
+              children: [new TextRun({ text: line, size: 20, font: 'Microsoft JhengHei' })],
+              spacing: { after: 40 },
+            }));
+          }
+        }
+      }
+    }
+
+    // Footer
+    children.push(new Paragraph({
+      children: [new TextRun({ text: `匯出時間：${new Date().toLocaleString('zh-Hant')}　·　EchoWave Brand Identity Discovery v1.0`, size: 16, color: 'AAAAAA', font: 'Microsoft JhengHei' })],
+      spacing: { before: 480 },
+      alignment: AlignmentType.CENTER,
+    }));
+
+    const doc = new Document({ sections: [{ children }] });
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'changflow-brand-questionnaire.docx';
+    a.click(); URL.revokeObjectURL(url);
+  });
+
+  load();
+  updateProgress();
+  updateFilled();
+  textInputs.forEach(el => {
+    if (el.tagName === 'TEXTAREA' && el.value) {
+      el.style.height = 'auto';
+      el.style.height = (el.scrollHeight + 4) + 'px';
+    }
+  });
+
+  // smooth scroll for TOC
+  document.querySelectorAll('.toc a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 70;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

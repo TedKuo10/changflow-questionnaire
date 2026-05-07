@@ -1,0 +1,260 @@
+/* =========================================================
+   EchoWave Design System — Colors & Type
+   深黑底 × 橘色強調 × 白色內文
+   Brand voice: 直接、有力、去廢話 (direct, sharp, no-fluff)
+   Audience: 台灣高端品牌 C-level
+   ========================================================= */
+
+/* ---------- Webfonts (Google Fonts substitutes) -----------
+   Display / UI: Inter Tight (clean sans, geometric, supports tight tracking)
+   Chinese:      Noto Sans TC (繁體中文 — variable weights)
+   Mono:         JetBrains Mono (data, code, metric callouts)
+
+   These are placeholders/substitutes pending official EchoWave
+   typography. The wordmark in the logo appears to use a
+   geometric humanist sans (similar to Montserrat / Inter Tight).
+----------------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root {
+  /* ============ COLOR — BRAND ============ */
+  --ew-orange:           #E8782A;  /* primary — 橘色主色調 */
+  --ew-orange-bright:    #FF8A3D;  /* hover / highlight */
+  --ew-orange-deep:      #C45F18;  /* press / shadow */
+  --ew-orange-glow:      rgba(232, 120, 42, 0.18); /* halos, focus rings */
+
+  /* ============ COLOR — NEUTRALS (深黑底 + 白) ============ */
+  --ew-black:            #111111;  /* canvas */
+  --ew-ink:              #0A0A0A;  /* deeper ink — overlays */
+  --ew-graphite:         #1A1A1A;  /* surface raised */
+  --ew-charcoal:         #232323;  /* surface 2 / cards */
+  --ew-iron:             #2E2E2E;  /* hairline borders strong */
+  --ew-steel:            #3A3A3A;  /* divider */
+  --ew-ash:              #5C5C5C;  /* muted text */
+  --ew-mist:             #8A8A8A;  /* tertiary text */
+  --ew-pearl:            #C9C9C9;  /* secondary text */
+  --ew-bone:             #ECECEC;  /* near-white */
+  --ew-white:            #FFFFFF;
+
+  /* ============ COLOR — SEMANTIC ============ */
+  --ew-bg:               var(--ew-black);
+  --ew-bg-elevated:      var(--ew-graphite);
+  --ew-bg-card:          var(--ew-charcoal);
+  --ew-fg:               var(--ew-white);     /* body copy */
+  --ew-fg-muted:         var(--ew-pearl);
+  --ew-fg-subtle:        var(--ew-mist);
+  --ew-fg-disabled:      var(--ew-ash);
+  --ew-accent:           var(--ew-orange);    /* H1/H2, CTAs */
+  --ew-accent-fg:        #111111;             /* fg on orange fills */
+  --ew-border:           var(--ew-iron);
+  --ew-border-strong:    var(--ew-steel);
+  --ew-border-hairline:  rgba(255, 255, 255, 0.08);
+
+  /* status (sparingly used — brand voice prefers monochrome + orange) */
+  --ew-success:          #4CC38A;
+  --ew-warning:          #E8A22A;
+  --ew-danger:           #E84A2A;
+
+  /* ============ TYPE — FAMILIES ============ */
+  --ew-font-display:     "Inter Tight", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --ew-font-body:        "Inter Tight", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --ew-font-zh:          "Noto Sans TC", "Inter Tight", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ew-font-mono:        "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ============ TYPE — SCALE (1.25 minor third) ============ */
+  --ew-fs-12:    0.75rem;   /* 12 — eyebrow / micro */
+  --ew-fs-14:    0.875rem;  /* 14 — caption */
+  --ew-fs-16:    1rem;      /* 16 — body */
+  --ew-fs-18:    1.125rem;  /* 18 — body large */
+  --ew-fs-20:    1.25rem;   /* 20 — lede */
+  --ew-fs-24:    1.5rem;    /* 24 — h4 */
+  --ew-fs-32:    2rem;      /* 32 — h3 */
+  --ew-fs-44:    2.75rem;   /* 44 — h2 */
+  --ew-fs-60:    3.75rem;   /* 60 — h1 */
+  --ew-fs-84:    5.25rem;   /* 84 — display */
+  --ew-fs-120:   7.5rem;    /* 120 — hero display */
+
+  /* ============ TYPE — WEIGHT ============ */
+  --ew-fw-light:     300;
+  --ew-fw-regular:   400;
+  --ew-fw-medium:    500;
+  --ew-fw-semibold:  600;
+  --ew-fw-bold:      700;
+  --ew-fw-black:     800;
+
+  /* ============ TYPE — TRACKING ============ */
+  --ew-tr-tightest:  -0.04em;  /* hero display */
+  --ew-tr-tighter:   -0.025em; /* H1, H2 */
+  --ew-tr-tight:     -0.01em;  /* H3, H4 */
+  --ew-tr-normal:    0;
+  --ew-tr-wide:      0.04em;
+  --ew-tr-wider:     0.12em;   /* eyebrows / labels — UPPERCASE */
+
+  /* ============ TYPE — LEADING ============ */
+  --ew-lh-tight:     1.05;     /* display */
+  --ew-lh-snug:      1.15;     /* headings */
+  --ew-lh-normal:    1.5;      /* body */
+  --ew-lh-loose:     1.7;      /* long-form Chinese body */
+
+  /* ============ SPACING (4px base) ============ */
+  --ew-sp-1:   4px;
+  --ew-sp-2:   8px;
+  --ew-sp-3:   12px;
+  --ew-sp-4:   16px;
+  --ew-sp-5:   20px;
+  --ew-sp-6:   24px;
+  --ew-sp-8:   32px;
+  --ew-sp-10:  40px;
+  --ew-sp-12:  48px;
+  --ew-sp-16:  64px;
+  --ew-sp-20:  80px;
+  --ew-sp-24:  96px;
+  --ew-sp-32:  128px;
+
+  /* ============ RADIUS ============ */
+  --ew-r-none:   0;
+  --ew-r-sm:     4px;
+  --ew-r-md:     8px;
+  --ew-r-lg:     12px;
+  --ew-r-xl:     20px;
+  --ew-r-2xl:    28px;
+  --ew-r-pill:   999px;
+  --ew-r-circle: 50%;
+
+  /* ============ SHADOW / ELEVATION ============ */
+  --ew-shadow-sm:    0 1px 2px rgba(0,0,0,0.4);
+  --ew-shadow-md:    0 6px 18px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.04) inset;
+  --ew-shadow-lg:    0 20px 50px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.05) inset;
+  --ew-shadow-glow:  0 0 0 1px rgba(232,120,42,0.35), 0 0 40px rgba(232,120,42,0.25);
+  --ew-ring-focus:   0 0 0 3px rgba(232,120,42,0.45);
+
+  /* ============ MOTION ============ */
+  --ew-ease:         cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ew-ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ew-dur-fast:     120ms;
+  --ew-dur-base:     220ms;
+  --ew-dur-slow:     420ms;
+}
+
+/* ---------- BASE ---------- */
+html, body {
+  background: var(--ew-bg);
+  color: var(--ew-fg);
+  font-family: var(--ew-font-body);
+  font-size: var(--ew-fs-16);
+  line-height: var(--ew-lh-normal);
+  font-weight: var(--ew-fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- SEMANTIC TYPE ---------- */
+.ew-display {
+  font-family: var(--ew-font-display);
+  font-size: clamp(var(--ew-fs-60), 8vw, var(--ew-fs-120));
+  font-weight: var(--ew-fw-bold);
+  letter-spacing: var(--ew-tr-tightest);
+  line-height: var(--ew-lh-tight);
+  color: var(--ew-accent);
+}
+
+.ew-h1, h1.ew {
+  font-family: var(--ew-font-display);
+  font-size: clamp(var(--ew-fs-44), 5vw, var(--ew-fs-60));
+  font-weight: var(--ew-fw-bold);
+  letter-spacing: var(--ew-tr-tighter);
+  line-height: var(--ew-lh-tight);
+  color: var(--ew-accent);          /* 橘色標題 */
+  margin: 0 0 var(--ew-sp-6);
+}
+
+.ew-h2, h2.ew {
+  font-family: var(--ew-font-display);
+  font-size: clamp(var(--ew-fs-32), 3.5vw, var(--ew-fs-44));
+  font-weight: var(--ew-fw-bold);
+  letter-spacing: var(--ew-tr-tighter);
+  line-height: var(--ew-lh-snug);
+  color: var(--ew-accent);
+  margin: 0 0 var(--ew-sp-5);
+}
+
+.ew-h3, h3.ew {
+  font-family: var(--ew-font-display);
+  font-size: var(--ew-fs-24);
+  font-weight: var(--ew-fw-semibold);
+  letter-spacing: var(--ew-tr-tight);
+  line-height: var(--ew-lh-snug);
+  color: var(--ew-white);
+  margin: 0 0 var(--ew-sp-4);
+}
+
+.ew-h4, h4.ew {
+  font-family: var(--ew-font-display);
+  font-size: var(--ew-fs-20);
+  font-weight: var(--ew-fw-semibold);
+  letter-spacing: var(--ew-tr-tight);
+  line-height: var(--ew-lh-snug);
+  color: var(--ew-white);
+  margin: 0 0 var(--ew-sp-3);
+}
+
+.ew-eyebrow {
+  font-family: var(--ew-font-body);
+  font-size: var(--ew-fs-12);
+  font-weight: var(--ew-fw-semibold);
+  letter-spacing: var(--ew-tr-wider);
+  text-transform: uppercase;
+  color: var(--ew-orange);
+}
+
+.ew-lede {
+  font-size: var(--ew-fs-20);
+  line-height: var(--ew-lh-normal);
+  color: var(--ew-pearl);
+  font-weight: var(--ew-fw-regular);
+}
+
+.ew-body, p.ew {
+  font-size: var(--ew-fs-16);
+  line-height: var(--ew-lh-normal);
+  color: var(--ew-white);
+}
+
+.ew-body-zh {
+  font-family: var(--ew-font-zh);
+  font-size: var(--ew-fs-16);
+  line-height: var(--ew-lh-loose);
+  color: var(--ew-white);
+}
+
+.ew-caption {
+  font-size: var(--ew-fs-14);
+  line-height: var(--ew-lh-normal);
+  color: var(--ew-mist);
+}
+
+.ew-mono, code.ew {
+  font-family: var(--ew-font-mono);
+  font-size: var(--ew-fs-14);
+  color: var(--ew-orange-bright);
+  background: rgba(232,120,42,0.08);
+  padding: 2px 6px;
+  border-radius: var(--ew-r-sm);
+}
+
+.ew-link {
+  color: var(--ew-orange);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232,120,42,0.4);
+  transition: color var(--ew-dur-fast) var(--ew-ease),
+              border-color var(--ew-dur-fast) var(--ew-ease);
+}
+.ew-link:hover {
+  color: var(--ew-orange-bright);
+  border-bottom-color: var(--ew-orange-bright);
+}
+
+::selection {
+  background: var(--ew-orange);
+  color: var(--ew-black);
+}
