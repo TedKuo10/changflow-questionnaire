@@ -1082,7 +1082,6 @@
   </div>
 </footer>
 
-<script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
 <script>
   // ---------- progress + autosave ----------
   const STORAGE_KEY = 'echowave_brand_questionnaire_v1';
@@ -1238,107 +1237,70 @@
     { section: 'F', sectionTitle: 'AI 搜尋專屬問題', id: 'F2', label: 'F2 · Content Authors', q: '網站內容由誰撰寫或審閱？這些人有個人公開頁面或 LinkedIn 嗎？' },
   ];
 
-  document.getElementById('btnWord').addEventListener('click', async () => {
-    const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, BorderStyle } = docx;
+  document.getElementById('btnWord').addEventListener('click', () => {
+    function esc(str) {
+      return (str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function answerBlock(val) {
+      if (!val || !val.trim()) return '<p style="color:#999">（未填寫）</p>';
+      return val.trim().split('\n').map(l => `<p>${esc(l) || '&nbsp;'}</p>`).join('');
+    }
 
-    const children = [];
+    let body = `
+      <h1 style="text-align:center;font-size:22pt;margin-bottom:4pt">品牌身分問卷</h1>
+      <p style="text-align:center;color:#888;font-size:10pt;margin-top:0;margin-bottom:36pt">
+        長流美術館 × EchoWave · Brand Identity Discovery
+      </p>`;
 
-    // Title
-    children.push(new Paragraph({
-      children: [new TextRun({ text: '品牌身分問卷', bold: true, size: 52, font: 'Microsoft JhengHei' })],
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 120 },
-    }));
-    children.push(new Paragraph({
-      children: [new TextRun({ text: '長流美術館 × EchoWave · Brand Identity Discovery', size: 24, color: '888888', font: 'Microsoft JhengHei' })],
-      alignment: AlignmentType.CENTER,
-      spacing: { after: 480 },
-    }));
-
-    let currentSection = '';
+    let curSection = '';
     for (const q of QS) {
-      // Section heading when section changes
-      if (q.section !== currentSection) {
-        currentSection = q.section;
-        children.push(new Paragraph({
-          children: [new TextRun({ text: `Section ${q.section}　${q.sectionTitle}`, bold: true, size: 32, color: 'E8782A', font: 'Microsoft JhengHei' })],
-          spacing: { before: 480, after: 160 },
-          border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E8782A' } },
-        }));
+      if (q.section !== curSection) {
+        curSection = q.section;
+        const found = QS.find(x => x.section === curSection);
+        body += `<h2 style="font-size:14pt;color:#C45F18;border-bottom:1pt solid #C45F18;padding-bottom:4pt;margin-top:28pt">
+          Section ${curSection}　${found.sectionTitle}</h2>`;
       }
 
-      // Question label
-      children.push(new Paragraph({
-        children: [new TextRun({ text: q.label, bold: true, size: 22, font: 'Microsoft JhengHei' })],
-        spacing: { before: 280, after: 80 },
-      }));
-      // Question text
-      children.push(new Paragraph({
-        children: [new TextRun({ text: q.q, size: 20, font: 'Microsoft JhengHei' })],
-        spacing: { after: 100 },
-      }));
+      body += `<p style="font-weight:bold;margin-top:16pt;margin-bottom:2pt">${esc(q.label)}</p>
+               <p style="color:#444;font-size:10pt;margin-top:0;margin-bottom:6pt">${esc(q.q)}</p>`;
 
       if (q.subIds) {
-        // sub-field grid
         for (let i = 0; i < q.subIds.length; i++) {
           const el = document.querySelector(`[data-q="${q.subIds[i]}"]`);
           const val = el ? el.value.trim() : '';
-          children.push(new Paragraph({
-            children: [
-              new TextRun({ text: `${q.subLabels[i]}：`, bold: true, size: 20, font: 'Microsoft JhengHei' }),
-              new TextRun({ text: val || '（未填寫）', size: 20, color: val ? '000000' : 'AAAAAA', font: 'Microsoft JhengHei' }),
-            ],
-            spacing: { after: 60 },
-          }));
+          body += `<p style="margin:2pt 0"><b>${esc(q.subLabels[i])}：</b>${val ? esc(val) : '<span style="color:#999">（未填寫）</span>'}</p>`;
         }
       } else if (q.hasPricing) {
         const checked = document.querySelector('input[name="B4-tier"]:checked');
-        const tier = checked ? { 'B4-high': '高端', 'B4-mid': '中端', 'B4-low': '平價' }[checked.id] || '' : '';
+        const tier = checked ? {'B4-high':'高端','B4-mid':'中端','B4-low':'平價'}[checked.id] || '' : '';
         const el = document.querySelector(`[data-q="${q.id}"]`);
         const val = el ? el.value.trim() : '';
-        children.push(new Paragraph({
-          children: [
-            new TextRun({ text: '定價定位：', bold: true, size: 20, font: 'Microsoft JhengHei' }),
-            new TextRun({ text: tier || '（未選擇）', size: 20, color: tier ? '000000' : 'AAAAAA', font: 'Microsoft JhengHei' }),
-          ],
-          spacing: { after: 60 },
-        }));
-        children.push(new Paragraph({
-          children: [new TextRun({ text: val || '（未填寫）', size: 20, color: val ? '000000' : 'AAAAAA', font: 'Microsoft JhengHei' })],
-          spacing: { after: 60 },
-        }));
+        body += `<p style="margin:2pt 0"><b>定價定位：</b>${tier || '<span style="color:#999">（未選擇）</span>'}</p>`;
+        body += answerBlock(val);
       } else {
         const el = document.querySelector(`[data-q="${q.id}"]`);
-        const val = el ? el.value.trim() : '';
-        const lines = val ? val.split('\n') : [];
-        if (lines.length === 0) {
-          children.push(new Paragraph({
-            children: [new TextRun({ text: '（未填寫）', size: 20, color: 'AAAAAA', font: 'Microsoft JhengHei' })],
-            spacing: { after: 60 },
-          }));
-        } else {
-          for (const line of lines) {
-            children.push(new Paragraph({
-              children: [new TextRun({ text: line, size: 20, font: 'Microsoft JhengHei' })],
-              spacing: { after: 40 },
-            }));
-          }
-        }
+        body += answerBlock(el ? el.value : '');
       }
     }
 
-    // Footer
-    children.push(new Paragraph({
-      children: [new TextRun({ text: `匯出時間：${new Date().toLocaleString('zh-Hant')}　·　EchoWave Brand Identity Discovery v1.0`, size: 16, color: 'AAAAAA', font: 'Microsoft JhengHei' })],
-      spacing: { before: 480 },
-      alignment: AlignmentType.CENTER,
-    }));
+    body += `<p style="text-align:center;color:#aaa;font-size:9pt;margin-top:36pt">
+      匯出時間：${new Date().toLocaleString('zh-Hant')} · EchoWave Brand Identity Discovery v1.0</p>`;
 
-    const doc = new Document({ sections: [{ children }] });
-    const blob = await Packer.toBlob(doc);
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+        xmlns:w="urn:schemas-microsoft-com:office:word"
+        xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="utf-8">
+      <style>
+        body { font-family: "Microsoft JhengHei","PingFang TC",sans-serif; font-size:12pt; line-height:1.6; margin:2cm; }
+        h1,h2,h3 { font-family: "Microsoft JhengHei","PingFang TC",sans-serif; }
+        p { margin:4pt 0; }
+      </style></head>
+      <body>${body}</body></html>`;
+
+    const blob = new Blob(['﻿' + html], { type: 'application/msword' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url; a.download = 'chanliu-brand-questionnaire.docx';
+    a.href = url; a.download = 'chanliu-brand-questionnaire.doc';
     a.click(); URL.revokeObjectURL(url);
   });
 
